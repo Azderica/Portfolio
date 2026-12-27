@@ -1,3 +1,13 @@
-# 박명훈 이력서
+# 박명훈 포트폴리오
 
-이력서 레퍼지토리
+- `index.html`: 상품 검수와 모델 실험을 직접 해 보는 인터랙티브 포트폴리오
+- `resume.html`: 인쇄와 PDF 저장용 간단 이력서
+
+두 화면의 내용은 모두 `assets/content.js`에 있습니다. 경력이 바뀌면 이 파일만 고치면 됩니다.
+
+```bash
+npm start   # http://localhost:4173
+npm test
+```
+
+실험 화면(`assets/sim.js`)의 데이터와 모델은 설명용 가상 예시입니다.
