@@ -1,12 +1,12 @@
-:root { --ink: #12291f; --muted: #4c6359; --floor: #1d5746; --rule: #c3d1ca; }
+:root { --ink: #08090c; --muted: #5c6270; --accent: #0b57d6; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #fff; color: var(--ink); font: 400 15.5px/1.6 "IBM Plex Sans KR", system-ui, sans-serif; word-break: keep-all; padding: 24px 20px 72px; }
+body { background: #fff; color: var(--ink); font: 400 15.5px/1.6 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break: keep-all; padding: 24px 20px 72px; }
 a { color: inherit; text-underline-offset: 3px; }
-:focus-visible { outline: 3px solid var(--floor); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 main, .tools { max-width: 780px; margin: 0 auto; }
 .tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-.tools button { font: inherit; font-weight: 600; color: #fff; background: var(--floor); border: 0; border-radius: 4px; padding: 9px 16px; cursor: pointer; }
-h1 { font-size: 38px; line-height: 1.2; letter-spacing: -.03em; }
+.tools button { font: inherit; font-weight: 600; color: #fff; background: var(--ink); border: 0; border-radius: 4px; padding: 9px 16px; cursor: pointer; }
+h1 { font-size: 40px; font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
 .role { font-size: 18px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
 .summary { margin-top: 18px; font-size: 16.5px; }
@@ -17,7 +17,7 @@ h3 { font-size: 16.5px; }
 h2 span, h3 span { font-size: 14px; font-weight: 400; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .c-role, .stack { color: var(--muted); }
 article { margin-top: 18px; break-inside: avoid; }
-.r { font-weight: 600; color: var(--floor); }
+.r { font-weight: 600; color: var(--accent); }
 article ul { padding-left: 18px; }
 .stack { font-size: 14px; }
 dl { display: grid; grid-template-columns: 170px 1fr; gap: 8px 20px; margin-top: 10px; }
@@ -27,10 +27,10 @@ dt { font-weight: 600; }
   dd { margin-bottom: 10px; }
   h3 { flex-direction: column; gap: 0; }
 }
-@page { size: A4; margin: 13mm 14mm; }
+@page { size: A4; margin: 11mm 14mm; }
 @media print {
   .tools { display: none; }
-  body { padding: 0; font-size: 9.6pt; line-height: 1.45; }
+  body { padding: 0; font-size: 9.4pt; line-height: 1.4; }
   h1 { font-size: 22pt; } h2 { font-size: 13pt; } h3 { font-size: 10.5pt; }
   h2 span, h3 span, .stack { font-size: 8.8pt; }
   .role { font-size: 11pt; } .summary { font-size: 10pt; margin-top: 8px; }

@@ -21,7 +21,7 @@ export const strengths = [
   },
   {
     title: "여러 서비스를 동시에 봅니다",
-    body: "상품, 검수, 재고, 배송을 나란히 진행합니다. 지마켓에서도 한 해에 2,000개가 넘는 커밋(2023년)과 지라 이슈 432건(2024년)을 처리하며 여러 프로젝트를 함께 끌었습니다.",
+    body: "상품, 검수, 재고, 배송을 나란히 진행합니다. 지마켓에서도 판매자 서비스 개편을 하면서 로그인, 계정, 행사 프로젝트를 함께 끌었습니다.",
     works: ["toss-commerce", "gmarket-login"],
   },
   {
@@ -33,12 +33,21 @@ export const strengths = [
 
 export const areas = {
   ai: "AI와 실험",
-  commerce: "상품과 물류",
-  scale: "대용량과 성능",
+  commerce: "상품과 판매",
+  scale: "성능과 인증",
   legacy: "레거시 개편",
   cost: "비용과 유지보수",
 };
 
+// 타임라인을 움직일 때 첫 화면 문장이 이 순서로 바뀐다.
+export const eras = [
+  { from: "2019-06", lines: ["LG Soft India에서", "공기 정화 시스템을", "만들었습니다"] },
+  { from: "2019-08", lines: ["경북대학교에서", "컴퓨터공학을", "공부했습니다"] },
+  { from: "2020-06", lines: ["지마켓에서", "판매자 서비스를", "만들었습니다"] },
+  { from: "2025-06", lines: ["토스에서", "상품 서비스를", "만들고 있습니다"] },
+];
+
+// areas의 첫 항목이 막대와 상세 화면의 색이 된다. share는 맡은 비중.
 // from/to는 "YYYY-MM". to가 null이면 진행 중. resume: true면 간단 이력서에도 싣는다.
 export const works = [
   {
@@ -107,6 +116,7 @@ export const works = [
     from: "2024-11",
     to: "2024-12",
     areas: ["legacy"],
+    resume: true,
     result: "15년 넘게 운영된 판매자 관리 시스템을 새로 만들었습니다",
     problem: "오래된 구조 탓에 고객센터와 관리자가 문제를 찾고 처리하기 어려웠습니다.",
     actions: ["기존 시스템 분석과 새 아키텍처 설계", "판매자 정보 관리와 검색 기능 개편"],
@@ -121,8 +131,9 @@ export const works = [
     areas: ["scale", "commerce"],
     resume: true,
     result: "10억 건이 넘는 상품을 스트리밍으로 처리했습니다",
-    problem: "지마켓과 옥션의 모든 상품을 대상으로 가격 변동을 반영해 행사 상품을 골라야 했습니다.",
-    actions: ["상품, 검색, 쿠폰 팀과 전체 구조를 조율하고 개발을 주도", "스트리밍 처리, DB 최적화, 캐싱 설계"],
+    problem: "특정 판매자와 카테고리로 행사 상품을 고르던 방식은 가격 어뷰징에 약했습니다. 지마켓과 옥션의 모든 상품을 가격으로 판단해야 했습니다.",
+    actions: ["기준 가격 아래로 내려가면 자동 등록, 올라가면 자동 해제", "상품, 검색, 쿠폰 팀과 전체 구조를 조율하고 개발을 주도", "스트리밍 처리, DB 최적화, 캐싱 설계"],
+    share: "기획과 리딩 100%, 백엔드 80%",
     stack: ["Java", "Spring Boot", "MSSQL", "Redis"],
   },
   {
@@ -134,7 +145,7 @@ export const works = [
     areas: ["legacy"],
     resume: true,
     result: "30개가 넘던 정보 변경 정책을 7개로 줄였습니다",
-    problem: "정책이 얽혀 있어 한 번 실패했던 프로젝트를 다시 맡았습니다.",
+    problem: "정책이 얽혀 있어 앞서 두 번의 개편이 실패한 프로젝트였습니다.",
     actions: ["판매자 정보 변경 정책을 7개로 통합", "계정 유형별로 1,000개가 넘는 테스트 케이스 작성과 검증"],
     stack: ["Java", "Spring Boot", "MSSQL", "Redis", "React"],
   },
@@ -144,7 +155,7 @@ export const works = [
     title: "Seller 서비스 구조 개선",
     from: "2024-01",
     to: "2024-12",
-    areas: ["legacy", "cost"],
+    areas: ["cost", "legacy"],
     result: "Spring Boot 2에서 3으로 올리고 서비스를 나눴습니다",
     problem: "오래 운영하며 복잡해진 코드가 새 기능을 늦추고 있었습니다.",
     actions: ["Spring Boot 3 전환", "모놀리식 구조를 MSA로 분리", "쿼리와 캐싱 최적화"],
@@ -160,7 +171,8 @@ export const works = [
     resume: true,
     result: "20년 넘은 .NET 회원 시스템을 분리하고 로그인을 30% 빠르게 했습니다",
     problem: "회원 시스템이 한 덩어리로 묶여 있어 서비스별로 나눠 배포하기 어려웠습니다.",
-    actions: ["세션과 JWT를 함께 쓰며 단계적으로 전환", "로그인 API 분리와 파트너 도메인 신설", "외주 협업과 코드 리뷰 담당"],
+    actions: ["세션과 JWT를 함께 쓰며 단계적으로 전환", "로그인 API 분리와 파트너 도메인 신설", "외주 코드를 검토해 보안 취약점을 찾고 개선"],
+    share: "기획 80%, 백엔드 70%, 프론트엔드 30%",
     stack: ["Next.js", "TypeScript", "Spring", "Redis", "MSSQL"],
   },
   {
@@ -174,6 +186,7 @@ export const works = [
     result: "관리자 인증 응답을 최대 1,400배 빠르게 했습니다",
     problem: "지원이 끝나가는 Couchbase에 인증과 게이트웨이가 함께 묶여 병목이 됐습니다.",
     actions: ["Couchbase를 MongoDB와 MSSQL로 나누는 구조 설계", "NoSQL과 RDB 동기화, 데이터 이전"],
+    share: "기획 100%, 백엔드와 DB 이전 100%",
     stack: ["Spring", "MongoDB", "MSSQL", "Couchbase"],
     articles: [
       { label: "인증 서비스의 NoSQL을 바꾸자, 전략편", url: "https://dev.gmarket.com/77" },
@@ -200,23 +213,132 @@ export const works = [
     from: "2020-10",
     to: "2021-02",
     areas: ["scale"],
+    resume: true,
     result: "Redis로 접속 중인 판매자를 실시간으로 확인할 수 있게 했습니다",
     problem: "판매자 계정이 여러 곳에서 동시에 쓰일 때 이를 알리고 막을 장치가 필요했습니다.",
     actions: ["Redis 기반 세션 추적", "로그인 알림과 관리자 강제 로그아웃 개발"],
+    share: "백엔드 90%, 프론트엔드 10%",
     stack: ["Java", "Spring Boot", "Redis", "C#"],
     articles: [{ label: "Redis로 로그인한 사용자 확인하기", url: "https://dev.gmarket.com/17" }],
+  },
+  {
+    id: "gmarket-safety",
+    company: "지마켓",
+    title: "구매안전 확인증 발급 개편",
+    from: "2024-05",
+    to: "2024-05",
+    areas: ["legacy"],
+    result: "숨어 있던 필수 서비스를 판매자가 찾아 쓰는 서비스로 바꿨습니다",
+    problem: "법으로 꼭 필요한 서비스인데 시스템이 낡고 메뉴도 찾기 어려웠습니다.",
+    actions: ["신규 발급과 재발급 절차 개발", "메뉴 노출 동선 변경"],
+    stack: ["Java", "Spring Boot", "MSSQL", "Redis"],
+  },
+  {
+    id: "gmarket-block",
+    company: "지마켓",
+    title: "판매 방해 아이디 차단 개편",
+    from: "2024-04",
+    to: "2024-04",
+    areas: ["legacy"],
+    result: "쓰이지 않던 기능을 다시 쓰는 서비스로 살렸습니다",
+    problem: "판매자가 특정 구매자를 차단하는 기능이 있었지만 거의 쓰이지 않았습니다.",
+    actions: ["사용자 동선과 계정 검증 개선", "관리자 기능 강화"],
+    stack: ["Java", "Spring Boot", "MSSQL", "Redis", "React"],
+  },
+  {
+    id: "gmarket-account",
+    company: "지마켓",
+    title: "판매자 계정 관리 화면과 공통 구조",
+    from: "2023-03",
+    to: "2023-07",
+    areas: ["legacy"],
+    result: "새 판매자 화면이 함께 쓰는 Next.js 기반을 만들었습니다",
+    problem: "판매자 서비스를 새로 나누려면 팀이 함께 쓸 화면 구조와 인증 처리가 먼저 필요했습니다.",
+    actions: ["Next.js 공통 구조와 인증 미들웨어 설계", "Storybook으로 UI 컴포넌트 관리", "셀링툴 선택 화면과 관리자 페이지 개편"],
+    stack: ["Next.js", "Storybook", "Spring Boot", "MSSQL"],
+  },
+  {
+    id: "gmarket-promotion",
+    company: "지마켓",
+    title: "대형 프로모션 운영 도구",
+    from: "2022-07",
+    to: "2022-11",
+    areas: ["commerce"],
+    resume: true,
+    result: "여러 행사를 동시에 열 수 있게 만들었습니다",
+    problem: "행사 신청 화면을 하나씩만 열 수 있어 기획자의 운영 부담이 컸습니다.",
+    actions: ["이벤트 신청서를 여러 개 운영하는 구조로 개편", "판매자 행사 관리 어드민과 예외 상품 등록 개발"],
+    stack: ["Java", "Spring Boot", "MSSQL", "Vue.js"],
+  },
+  {
+    id: "gmarket-gradle",
+    company: "지마켓",
+    title: "빌드와 협업 방식 개선",
+    from: "2022-01",
+    to: "2022-12",
+    areas: ["cost"],
+    result: "Maven을 Gradle로 모두 옮기고 장애를 자동으로 알리게 했습니다",
+    problem: "판매자 서비스의 빌드 도구와 프레임워크가 오래돼 유지보수가 어려웠습니다.",
+    actions: ["Maven에서 Gradle로 100% 전환, Spring Boot 2.4에서 2.7로 업그레이드", "Datadog 장애 알림과 PR 템플릿 도입", "팀에 스크럼 방식 도입"],
+    stack: ["Java", "Spring Boot", "Gradle", "Datadog"],
+  },
+  {
+    id: "gmarket-openapi",
+    company: "지마켓",
+    title: "통합 API 권한 세분화",
+    from: "2021-11",
+    to: "2021-12",
+    areas: ["scale"],
+    result: "판매자가 외부 판매 도구를 여러 개 고를 수 있게 했습니다",
+    problem: "권한 종류가 단순해 판매자마다 다른 상황을 담지 못했습니다.",
+    actions: ["새 권한 타입과 중복 선택 지원", "비밀키 갱신과 자동 권한 부여 추가"],
+    stack: ["Java", "Spring Boot", "MSSQL"],
+  },
+  {
+    id: "gmarket-brand",
+    company: "지마켓",
+    title: "패션 브랜드 매칭 API",
+    from: "2021-04",
+    to: "2021-06",
+    areas: ["commerce"],
+    result: "백화점, 홈쇼핑, 아울렛 판매자를 브랜드와 연결했습니다",
+    problem: "기존 구조로는 판매자 유형마다 다른 브랜드 정책을 담기 어려웠습니다.",
+    actions: ["판매자와 브랜드 매칭 로직 설계", "REST API 개발과 캐싱 적용"],
+    stack: ["Java", "Spring Boot", "MSSQL"],
+  },
+  {
+    id: "lg-air",
+    company: "LG Soft India",
+    title: "공기 정화 시스템",
+    from: "2019-06",
+    to: "2019-07",
+    areas: ["ai"],
+    resume: true,
+    result: "오염이 심한 곳부터 정화하는 시스템으로 대회에서 입상했습니다",
+    problem: "넓은 공간을 한 번에 정화하기 어려워 어디를 먼저 정화할지 정해야 했습니다.",
+    actions: ["오염도 수식과 정화 우선순위 설계", "관리자 화면 개발", "LG webOS IoT 대회 3위, WIZnet IoT 대회 2위"],
+    share: "기획 70%, 프론트엔드 100%, 백엔드 10%",
+    stack: ["JavaScript", "Node.js", "Arduino"],
   },
 ];
 
 export const companies = [
   { name: "토스", role: "서버 개발자, 상품 도메인", period: "2025.06 ~ 현재" },
   { name: "지마켓", role: "Seller 팀 매니저", period: "2020.06 ~ 2025.05" },
+  { name: "LG Soft India", role: "인턴", period: "2019.06 ~ 2019.07" },
 ];
 
-export const extras = [
-  { title: "기술 문화", body: "지마켓 기술 블로그 운영(연간 방문자 500% 증가), 해커톤 운영위원, 사내 강의, 채용 코딩 테스트 출제" },
-  { title: "LG Soft India 인턴", body: "2019.06 ~ 2019.07. 공기 정화 시스템 개발, LG webOS IoT 대회 3위, WIZnet IoT 대회 2위" },
+// 프로젝트 밖에서 맡은 역할. 이력 목록에서 해당 연도에 함께 보인다.
+export const roles = {
+  2024: "판매자 업무 리딩, 팀장 공백 때 중간 역할, 기술 커뮤니티와 소식지 운영",
+  2023: "해커톤 운영위원, 외주 관리, 사내 기술 문화 조직(PAWS) 활동",
+  2022: "기술 블로그 운영으로 연간 방문자 500% 증가, 200명 대상 사내 강의, 채용 코딩 테스트 출제",
+  2021: "‘데이터 중심 애플리케이션 설계’ 사내 스터디 운영, 500쪽이 넘는 업무 위키 작성",
+};
+
+export const education = [
   { title: "경북대학교 컴퓨터공학", body: "2015.03 ~ 2020.08. 학점 4.15 / 4.5, 7학기 조기 졸업, 교내외 수상 11건" },
+  { title: "네이버 핵데이", body: "2020.05. 네이버 지도, 대중교통과 실시간 교통 정보 3D 시각화" },
 ];
 
 export const skills = [

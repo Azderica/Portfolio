@@ -1,7 +1,7 @@
-import { profile, works, companies, extras, skills } from "./content.js";
+import { profile, works, companies, education, roles, skills } from "./content.js";
 import { period } from "./timeline.js";
 
-const shown = works.filter((w) => w.resume);
+const shown = works.filter((w) => w.resume).sort((a, b) => b.from.localeCompare(a.from));
 
 document.getElementById("resume").innerHTML = `
   <header>
@@ -34,8 +34,12 @@ document.getElementById("resume").innerHTML = `
     <dl>${skills.map((s) => `<dt>${s.group}</dt><dd>${s.items}</dd>`).join("")}</dl>
   </section>
   <section>
+    <h2>맡은 역할</h2>
+    <dl>${Object.entries(roles).reverse().map(([year, body]) => `<dt>${year}</dt><dd>${body}</dd>`).join("")}</dl>
+  </section>
+  <section>
     <h2>학력과 활동</h2>
-    <dl>${extras.map((x) => `<dt>${x.title}</dt><dd>${x.body}</dd>`).join("")}</dl>
+    <dl>${education.map((x) => `<dt>${x.title}</dt><dd>${x.body}</dd>`).join("")}</dl>
   </section>`;
 
 document.getElementById("print").addEventListener("click", () => print());
